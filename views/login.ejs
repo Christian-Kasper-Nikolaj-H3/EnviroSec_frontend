@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="da">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — Mit Projekt</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <h1>Mit Projekt</h1>
+        <% if (typeof user !== 'undefined' && user) { %>
+            <div class="user-info">Velkommen, <strong><%= user.username || user.name || 'Bruger' %></strong></div>
+        <% } %>
+    </div>
+</header>
+
+<main class="container">
+    <section class="card small">
+        <h2>Log ind</h2>
+
+        <!-- FEJL-elem. bruges både af server (error) og client JS -->
+        <p id="login-error" class="form-error" style="<%= error ? 'display:block' : 'display:none' %>">
+            <%= error || '' %>
+        </p>
+
+        <form id="login-form" method="post" action="/login" class="form">
+            <label>
+                Brugernavn
+                <input type="text" name="username" required />
+            </label>
+
+            <label>
+                Adgangskode
+                <input type="password" name="password" required />
+            </label>
+
+            <div class="form-actions">
+                <button type="submit">Log ind</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">Frontend skeleton — port <%= process.env.PORT %></div>
+</footer>
+
+<script src="/js/login.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<html lang="da">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Oversigt — Mit Projekt</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <h1>Mit Projekt</h1>
+        <% if (typeof user !== 'undefined' && user) { %>
+            <div class="user-info">Velkommen, <strong><%= user.username || user.name || 'Bruger' %></strong></div>
+        <% } %>
+    </div>
+</header>
+
+<main class="container">
+    <section class="card">
+        <div class="card-header">
+            <h2>Oversigt</h2>
+            <form method="post" action="/logout" style="display:inline">
+                <button type="submit" class="link-button">Log ud</button>
+            </form>
+        </div>
+
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+
+        <% if (!data) { %>
+            <p>Ingen data at vise. Forbindelse til API fejlede eller der er ingen data.</p>
+        <% } else { %>
+            <pre class="json-block"><%= JSON.stringify(data, null, 2) %></pre>
+        <% } %>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">Frontend skeleton — port <%= process.env.PORT || 3000 %></div>
+</footer>
+</body>
+</html>
